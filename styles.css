@@ -1,5 +1,6 @@
+/* fonts from the googler: Handjet, Cinzel Decorative, and VT323 */
 @import url('https://fonts.googleapis.com/css2?family=Handjet:wght,ELSH@100..900,2&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=VT323&display=swap');
 :root {
     margin: 0;
     --desc-offset: 15%;
@@ -51,15 +52,17 @@ body {
                 "a30 a31 a32 a33 a34 a35 a36 a37"
                 "a40 a41 a42 a43 a44 a45 a46 a47"
                 "a50 a51 a52 a53 a54 a55 a56 a57";
-    column-gap: 10px;
+    gap: 10px;
 }
 
 .eye-container {
-    background-image: url("./data/eyefull.png");
+    background-image: url("/data/eyefull.png");
     background-position: center;
     background-size: 93%;
     background-repeat: no-repeat;
     transition: filter 0.8s ease-in-out;
+    width: 100%;
+    height: 100%;
 }
 
 .eye-container:hover {
@@ -104,6 +107,45 @@ body {
     box-shadow: inset 0 0 0.2em 0.3em white;
 }
 
+#rebirth-button {
+    position: fixed;
+    z-index: 2;
+    left: 50%;
+    bottom: 5%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+
+    border-width: 0;
+
+    color: white;
+    font-size: 2.2em;
+    font-family: 'Cinzel Decorative', serif;
+
+    background-color: rgba(0,0,0, 30%);
+}
+
+#rebirth-button:hover {
+    transition: 
+        all 2s;
+    letter-spacing: 1em;
+    border-color: white;
+    border-style: solid;
+    border-width: 2px;
+}
+
+#rebirth-button:before {
+    /* provides a layered text effect with the VT323 pixelly font */
+    opacity: 10%;
+    position: fixed;
+    left: 50%;
+    bottom: 5%;
+    transform: translateX(-50%) translateX(-3px);
+    content: "rebirth";
+    font-family: 'VT323', monospace;
+    font-size: 2em;
+    z-index: -1;
+}
+
 #main-title {
     font-size: 3em;
     width: 100%;
@@ -120,7 +162,7 @@ body {
     min-width: 400px;
     min-height: 400px;
     display: inline;
-    background-image: url("./data/wing1.png");
+    background-image: url("/data/wing1.png");
     background-size: 400px;
     filter: invert();
     transform: rotateZ(45deg);
