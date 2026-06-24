@@ -1,4 +1,4 @@
-// copyright j. schere, april 2026. written with human hands and a sleep-deprived human brain.
+ // copyright j. schere, april 2026. written with human hands and a sleep-deprived human brain.
 
 function spawnEye(x, y, imageURL, linkURL, label) {
     const eyeSize = 72;
@@ -25,6 +25,8 @@ function spawnEye(x, y, imageURL, linkURL, label) {
         labelElement.style.transform = "translateX(-50%)";
         labelElement.style.whiteSpace = "nowrap";
         labelElement.style.color = "white";
+        labelElement.style.textDecorationStyle = "dashed"
+        labelElement.style.textUnderlineOffset = "15%";
         labelElement.innerHTML = label;
         if (linkURL != null) {
             labelElement.href = linkURL;
@@ -38,7 +40,7 @@ function spawnEye(x, y, imageURL, linkURL, label) {
         const maxCenter = window.innerWidth - (labelWidth / 2) - viewportPadding;
         const labelCenter = Math.max(minCenter, Math.min(clampedX + (eyeSize / 2), maxCenter));
         const labelTop = Math.min(
-            eyeTop + eyeSize + 8,
+            eyeTop + eyeSize + 40,
             window.innerHeight - labelElement.offsetHeight - viewportPadding
         );
 
@@ -91,17 +93,42 @@ document.body.onload = () => {
         currentDisplay = "rewards";
         loadRewards();
     })
-    document.getElementById("submit-button").addEventListener("mousedown", (e) => {
+
+    // Move the Fillout wrapper into the submit button and overlay it so
+    // real user clicks land on the Fillout element (isTrusted = true).
+    const submitBtn = document.getElementById("submit-button");
+    const filloutElement = document.getElementById("fillout-submit");
+    if (submitBtn && filloutElement) {
+        // ensure the button becomes a positioned container and uses a layout
+        submitBtn.style.position = "relative";
+        submitBtn.style.display = "inline-flex";
+        submitBtn.style.alignItems = "center";
+        submitBtn.style.justifyContent = "center";
+        submitBtn.style.overflow = "hidden";
+
+        // Ensure the wrapper is positioned to fully cover the button
+        filloutElement.style.position = "absolute";
+        filloutElement.style.inset = "0";
+        filloutElement.style.boxSizing = "border-box";
+        filloutElement.style.width = "100%";
+        filloutElement.style.height = "100%";
+        filloutElement.style.zIndex = "9999";
+        filloutElement.style.opacity = "0";
+        filloutElement.style.pointerEvents = "auto";
+        filloutElement.style.transform = "translateZ(0)";
+
+        // Move the element into the button so user clicks actually hit it
+        submitBtn.appendChild(filloutElement);
+    }
+
+    // Keep a fallback handler in case the embed needs explicit triggering
+    submitBtn.addEventListener("mousedown", (e) => {
+        console.log("Submit button pressed (fallback trigger)");
         currentDisplay = "submit";
-        let disclaimerDiv = document.createElement("div");
-        disclaimerDiv.style.position = "fixed";
-        // something didn't work here but i lowkey don't give a damn right now
-        disclaimerDiv.style.top = e.clientY + "px";
-        disclaimerDiv.style.left = e.clientX + "px";
-        disclaimerDiv.style.zIndex = 3;
-        disclaimerDiv.style.border = "1px solid white";
-        disclaimerDiv.innerHTML = "oopsies, not implemented yet :P";
-        document.body.appendChild(disclaimerDiv);
-        setTimeout(() => { disclaimerDiv.remove(); }, 1000)
-    })
+        const fo = document.getElementById("fillout-submit");
+        if (fo) {
+            try { fo.click(); } catch (err) {}
+            try { fo.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window })); } catch (err) {}
+        }
+    });
 };
