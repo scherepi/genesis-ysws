@@ -26,6 +26,39 @@ body {
     }
 }
 
+@keyframes armInFromLeft {
+    0% {
+        left: -350px;
+        opacity: 0;
+    }
+    100% {
+        left: -80px;
+        opacity: 1;
+    }
+}
+
+@keyframes armInFromRight {
+    0% {
+        right: -350px;
+        opacity: 0;
+    }
+    100% {
+        right: -80px;
+        opacity: 1;
+    }
+}
+
+.emerging {
+    z-index: 1;
+    top: 50%;
+    width: 350px;
+    height: 550px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform-origin: center center;
+}
+
 #scrolling-desc {
     position: fixed;
     color: white;
