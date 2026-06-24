@@ -76,7 +76,7 @@ document.body.onload = () => {
     });
 
     document.getElementById("continue-button").addEventListener("click", () => {
-        window.location.assign(`${window.location.href}/about`);
+        window.location.assign("/about/");
     })
 
     setTimeout(reachArms, 2000);
