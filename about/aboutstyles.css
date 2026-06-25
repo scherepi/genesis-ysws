@@ -15,6 +15,15 @@ body {
     align-items: stretch;
     overflow: hidden;
 }
+/* background stuff (originally a media query) */
+body {
+    background-image: url("../assets/main-background-postfx.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+#main-container {
+    background: black;
+}
 
 #main-container {
     display: flex;
