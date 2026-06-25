@@ -111,11 +111,11 @@ p {
 .eye-container {
     width: 100px;
     height: 100px;
+    background-color: black;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
     z-index: 2;
-
     border: 2px white dotted;
 }
 

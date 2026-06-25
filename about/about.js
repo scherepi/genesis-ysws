@@ -17,7 +17,7 @@ function spawnEye(x, y, imageURL, linkURL, label) {
     document.body.appendChild(eyeContainer);
     setTimeout(() => { 
         eyeContainer.style.backgroundImage = `url(${imageURL})`; 
-        imageURL == "./data/github.png" ? eyeContainer.style.filter = "invert()" : "";
+        imageURL == "./data/github.png" ? eyeContainer.style.backgroundColor = "white" : "black";
         eyeContainer.style.transform = '';
         let labelElement = document.createElement("a");
         labelElement.classList.add("labelElement");
@@ -59,6 +59,9 @@ function getRightPos() {
 }
 function loadResources() {
     console.log("Loading resources.");
+    // disable the other button for a sec to debounce and prevent unexpected spawning behavior
+    document.getElementById("rewards-button").disabled = true;
+    setTimeout(() => { document.getElementById("rewards-button").disabled = false}, 1000)
     document.querySelectorAll(".eye-container, .labelElement").forEach((element) => { element.remove(); });
     spawnEye(getLeftPos(), 50, "./data/rust.png", "https://os.phil-opp.com/", "Writing an OS in Rust");
     spawnEye(getRightPos(), 100, "./data/osdev.png", "https://wiki.osdev.org/Creating_an_Operating_System", "Creating an Operating System (in C)");
@@ -67,6 +70,8 @@ function loadResources() {
 
 function loadRewards() {
     console.log("Loading rewards.");
+        document.getElementById("resources-button").disabled = true;
+    setTimeout(() => { document.getElementById("resources-button").disabled = false}, 1000)
     document.querySelectorAll(".eye-container, .labelElement").forEach((element) => { element.remove(); });
     let rewardParagraph = document.createElement("p");
     rewardParagraph.id = "rewardParagraph"
